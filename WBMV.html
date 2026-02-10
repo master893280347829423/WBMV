@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>San Valentín 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #ffb6d5, #ff7eb3);
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 360px;
+    }
+
+    h1, p {
+      color: white;
+    }
+
+    p {
+      font-size: 18px;
+      min-height: 50px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 15px 25px;
+      font-size: 16px;
+      cursor: pointer;
+      min-width: 90px;
+      min-height: 45px;
+      transition: transform 0.3s ease;
+    }
+
+    .yes {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .no {
+      background: #f44336;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>💖 Pregunta importante 💖</h1>
+    <p id="texto">¿Quiere ser mi San Valentín este 14 de febrero? 🥺💘</p>
+
+    <div class="buttons">
+      <button class="yes" id="yesBtn" onclick="si()">Sí 💕</button>
+      <button class="no" id="noBtn" onclick="no()">No 😢</button>
+    </div>
+  </div>
+
+  <script>
+    let escalaSi = 1;
+    let escalaNo = 1;
+    let intento = 0;
+
+    const preguntas = [
+      "¿Está completamente segura?",
+      "¿Segurísima de su respuesta?",
+      "Piénselo bien, por favor 😳",
+      "¿Y si lo reconsidera un poquito?",
+      "Última oportunidad… ¿segura de verdad?",
+      "Creo que su corazón dice que sí 💖"
+    ];
+
+    function no() {
+      intento++;
+
+      escalaSi += 0.25;
+      escalaNo -= 0.15;
+
+      if (escalaNo < 0.4) {
+        escalaNo = 0.4;
+      }
+
+      document.getElementById("yesBtn").style.transform =
+        `scale(${escalaSi})`;
+
+      document.getElementById("noBtn").style.transform =
+        `scale(${escalaNo})`;
+
+      const texto = preguntas[intento % preguntas.length];
+      document.getElementById("texto").innerText = texto;
+    }
+
+    function si() {
+      document.querySelector(".card").innerHTML = `
+        <h1>💖 Sabía que diría que sí 💖</h1>
+        <p>
+          Gracias por aceptar 🥰<br><br>
+          Prometo hacer de este San Valentín<br>
+          algo muy especial para usted 💐
+        </p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
